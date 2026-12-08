@@ -43,20 +43,25 @@ Bundled nutrition values are generic estimates, not verified clinical data. Reci
 npm test
 ```
 
-This builds the production site and runs the calculation, storage and data-integrity tests. With [uv](https://docs.astral.sh/uv/), run Python checks and the Chromium integration suite:
+This builds the production site and runs the calculation, storage and data-integrity tests. CI runs the same command and checks Python lint and formatting with Ruff from the locked `lint` group.
+
+With [uv](https://docs.astral.sh/uv/), run the pre-commit checks locally:
 
 ```bash
-uv sync --locked
-uv run prek -a --quiet
-uv run playwright install chromium
+uv run --locked prek -a --quiet
+```
+
+Run `uv run prek install` once to install the Git pre-commit hook. Prek runs Ruff's lint and format checks plus the unit and data-integrity suite.
+
+To run the Chromium integration suite locally:
+
+```bash
+uv run --locked playwright install chromium
 npm run build
 npm run test:browser
 ```
 
-Run `uv run prek install` once to install the Git pre-commit hook locally. Prek
-runs Ruff's lint and format checks plus the unit and data-integrity suite.
-
-CI runs these checks using `uv.lock`. Dependabot checks Python packages and GitHub Actions for updates weekly.
+Dependabot checks Python packages and GitHub Actions for updates weekly.
 
 ## License
 
