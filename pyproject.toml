@@ -6,7 +6,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "playwright==1.65.2",
+    "playwright==1.65.3",
     "prek>=0.5.12",
     "ruff>=0.17.6",
 ]
